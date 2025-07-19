@@ -1,10 +1,10 @@
 # Docker PostgreSQL Backup
 
-[![Build Status](https://github.com/heyman/postgresql-backup/workflows/Test/badge.svg)](https://github.com/heyman/postgresql-backup/actions?query=workflow%3ATest)
+[![Build Status](https://github.com/pilotso11/postgresql-backup/workflows/Test/badge.svg)](https://github.com/pilotso11/postgresql-backup/actions?query=workflow%3ATest)
 
 Docker image that periodically dumps a Postgres database, and optionally uploads it to an Amazon S3 bucket.
 
-Available on Docker Hub: [heyman/postgresql-backup](https://hub.docker.com/r/heyman/postgresql-backup)
+Available on Docker Hub: [pilotso11/postgresql-backup](https://hub.docker.com/r/pilotso11/postgresql-backup)
 
 ## Example
 
@@ -14,11 +14,13 @@ docker run -it --rm --name=pgbackup \
     -e DB_HOST=the.db.host \
     -e DB_USER=username \
     -e DB_PASS=password \
+    -e DB_PASS_FILE=/run/secrets/db_password \
     -e DB_NAME=database_name \
+    -e DB_NAMES="db1,db2,db3" \
     -e S3_PATH='s3://my-bucket/backups/' \
     -e AWS_ACCESS_KEY_ID='[aws key id]' \
     -e AWS_SECRET_ACCESS_KEY='[aws secret key]' \
-    heyman/postgresql-backup:15
+    pilotso11/postgresql-backup:latest-pg15
 ```
 
 ## Required environment variables
@@ -26,8 +28,10 @@ docker run -it --rm --name=pgbackup \
 * `CRON_SCHEDULE`: The time schedule part of a crontab file (e.g: `15 3 * * *` for every night 03:15)
 * `DB_HOST`: Postgres hostname
 * `DB_PASS`: Postgres password
+* `DB_PASS_FILE`: Path to a file containing the Postgres password. If set, overrides `DB_PASS`.
 * `DB_USER`: Postgres username
 * `DB_NAME`: Name of database
+* `DB_NAMES`: Comma-separated list of database names to back up. If set, overrides `DB_NAME` and backs up each listed database.
 
 ## Optional environment variables
 
@@ -93,9 +97,9 @@ To do this, we run the container with the command: `python -u /backup/restore.py
 The following environment variables are required:
 
 * `DB_HOST`: Postgres hostname
-* `DB_PASS`: Postgres password
+* `DB_PASS` or `DB_PASS_FILE`: Postgres password
 * `DB_USER`: Postgres username
-* `DB_NAME`: Name of database to import into
+* `DB_NAME` or `DB_NAMES`: Name of database to import into
 
 The following environment variables are required if the file to restore is not already in the backup volume:
 
@@ -123,10 +127,13 @@ image.
 The following docker tags are available for this image, and they are based on the corresponding official postgres
 alpine image:
 
-* `16`, `latest`
-* `15`
-* `14`
-* `13`
-* `12`
-* `11`
-* `10`
+* `latest-pg17`
+* `latest-pg16`
+* `latest-pg15`
+* `latest-pg14`
+* `latest-pg13`
+* `latest-pg12`
+* `latest-pg11`
+* `latest-pg10`
+
+Previous versions are available as well, but latest is recommended.
