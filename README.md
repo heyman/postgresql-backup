@@ -18,7 +18,7 @@ docker run -it --rm --name=pgbackup \
     -e S3_PATH='s3://my-bucket/backups/' \
     -e AWS_ACCESS_KEY_ID='[aws key id]' \
     -e AWS_SECRET_ACCESS_KEY='[aws secret key]' \
-    heyman/postgresql-backup:15
+    heyman/postgresql-backup:17
 ```
 
 ## Required environment variables
@@ -123,7 +123,8 @@ image.
 The following docker tags are available for this image, and they are based on the corresponding official postgres
 alpine image:
 
-* `16`, `latest`
+* `17`, `latest`
+* `16`
 * `15`
 * `14`
 * `13`
